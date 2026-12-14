@@ -1,4 +1,4 @@
-![logo](https://rawgit.com/gojuno/minimock/master/logo.svg)
+![logo](https://raw.githubusercontent.com/gojuno/minimock/refs/heads/master/logo.svg)
 [![GoDoc](https://godoc.org/github.com/gojuno/minimock?status.svg)](http://godoc.org/github.com/gojuno/minimock) 
 [![Go Report Card](https://goreportcard.com/badge/github.com/gojuno/minimock)](https://goreportcard.com/report/github.com/gojuno/minimock)
 [![Release](https://img.shields.io/github/release/gojuno/minimock.svg)](https://github.com/gojuno/minimock/releases/latest)
