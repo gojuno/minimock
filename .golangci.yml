@@ -1,0 +1,14 @@
+version: "2"
+linters:
+  disable:
+    - unused
+  exclusions:
+    presets: []
+    paths: []
+    rules: []
+    patterns:
+      - "S1023"
+      - "Error return value"
+formatters:
+  enable:
+    - goimports
