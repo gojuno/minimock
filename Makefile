@@ -1,6 +1,7 @@
 export GOBIN := $(PWD)/bin
 export PATH := $(GOBIN):$(PATH)
-export GOFLAGS := -mod=mod
+
+GOLANGLINT_VERSION := 2.16.0
 
 all: install test lint
 
@@ -24,33 +25,26 @@ generate:
 	go run ./cmd/minimock/minimock.go -i ./tests.formatterType -o ./tests/formatter_type_mock.go
 	go run ./cmd/minimock/minimock.go -i ./tests.reader -o ./tests/reader_mock.go -gr
 
-./bin:
-	mkdir ./bin
+$(GOBIN):
+	mkdir $(GOBIN)
 
-lint: ./bin/golangci-lint
-	./bin/golangci-lint run ./tests/...
+lint: | $(GOBIN)/golangci-lint
+	$(GOBIN)/golangci-lint run ./tests/...
 
 install:
 	go mod download
 	go install ./cmd/minimock
 
-./bin/golangci-lint: ./bin
-	GOBIN=$(CURDIR)/bin go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
+$(GOBIN)/golangci-lint: | $(GOBIN)
+	curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b $(GOBIN) v$(GOLANGLINT_VERSION)
 
-./bin/goreleaser: ./bin
-	go install -modfile tools/go.mod github.com/goreleaser/goreleaser
-
-./bin/minimock:
-	go build ./cmd/minimock -o ./bin/minimock
+$(GOBIN)/minimock:
+	go build ./cmd/minimock -o $(GOBIN)/minimock
 
 .PHONY:
 test:
 	go test -race ./... -v
 
-build: ./bin/goreleaser
-	./bin/goreleaser build --snapshot --rm-dist
-
 .PHONY:
 tidy:
 	go mod tidy
-	cd tools && go mod tidy
